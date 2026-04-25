@@ -17,9 +17,7 @@ contract MintOnDeposit is ERC20, Ownable {
     /// @param customer wallet receiving the token.
     /// @param amount in token decimals.
     /// @param fiatReference unique end-to-end ID from the bank file (camt.054 ref).
-    function mintOnDeposit(address customer, uint256 amount, bytes32 fiatReference)
-        external onlyOwner
-    {
+    function mintOnDeposit(address customer, uint256 amount, bytes32 fiatReference) external onlyOwner {
         require(!processed[fiatReference], "already minted for this deposit");
         processed[fiatReference] = true;
         _mint(customer, amount);

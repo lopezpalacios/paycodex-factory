@@ -39,10 +39,14 @@ contract WhitelistedToken {
         if (!identityRegistry.isVerified(msg.sender)) revert NotVerified(msg.sender);
         if (!identityRegistry.isVerified(to)) revert NotVerified(to);
         require(_balances[msg.sender] >= amount, "insufficient");
-        unchecked { _balances[msg.sender] -= amount; }
+        unchecked {
+            _balances[msg.sender] -= amount;
+        }
         _balances[to] += amount;
         return true;
     }
 
-    function balanceOf(address a) external view returns (uint256) { return _balances[a]; }
+    function balanceOf(address a) external view returns (uint256) {
+        return _balances[a];
+    }
 }

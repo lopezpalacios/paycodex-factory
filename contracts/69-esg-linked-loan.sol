@@ -17,7 +17,7 @@ contract ESGLinkedLoan {
         address lender;
         IERC20 token;
         uint256 principal;
-        uint16 baseSpreadBps;       // e.g., 200 = 2%
+        uint16 baseSpreadBps; // e.g., 200 = 2%
         IKPIOracle oracle;
         uint256 maturity;
         bool repaid;
@@ -25,7 +25,15 @@ contract ESGLinkedLoan {
 
     mapping(bytes32 => Loan) public loans;
 
-    function originate(bytes32 id, address borrower, IERC20 token, uint256 principal, uint16 baseSpreadBps, IKPIOracle oracle, uint256 maturity) external {
+    function originate(
+        bytes32 id,
+        address borrower,
+        IERC20 token,
+        uint256 principal,
+        uint16 baseSpreadBps,
+        IKPIOracle oracle,
+        uint256 maturity
+    ) external {
         loans[id] = Loan(borrower, msg.sender, token, principal, baseSpreadBps, oracle, maturity, false);
         require(token.transferFrom(msg.sender, borrower, principal), "fund failed");
     }

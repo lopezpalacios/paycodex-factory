@@ -9,4 +9,7 @@ async function main() {
   console.log("BankIssuedToken at:", await token.getAddress());
 }
 
-main().catch((e) => { console.error(e); process.exitCode = 1; });
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

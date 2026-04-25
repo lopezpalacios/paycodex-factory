@@ -7,7 +7,14 @@ pragma solidity ^0.8.20;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 contract SCFFlow {
-    enum State { Pending, Approved, Funded, Matured, Repaid, Defaulted }
+    enum State {
+        Pending,
+        Approved,
+        Funded,
+        Matured,
+        Repaid,
+        Defaulted
+    }
 
     struct Invoice {
         address buyer;
@@ -15,15 +22,31 @@ contract SCFFlow {
         address financier;
         IERC20 token;
         uint256 faceValue;
-        uint256 discountAmount;     // amount paid early to supplier (faceValue - discount)
+        uint256 discountAmount; // amount paid early to supplier (faceValue - discount)
         uint256 maturity;
         State state;
     }
 
     mapping(bytes32 => Invoice) public invoices;
 
-    function register(bytes32 id, address supplier, IERC20 token, uint256 faceValue, uint256 discountAmount, uint256 maturity) external {
-        invoices[id] = Invoice(msg.sender, supplier, address(0), token, faceValue, discountAmount, maturity, State.Pending);
+    function register(
+        bytes32 id,
+        address supplier,
+        IERC20 token,
+        uint256 faceValue,
+        uint256 discountAmount,
+        uint256 maturity
+    ) external {
+        invoices[id] = Invoice(
+            msg.sender,
+            supplier,
+            address(0),
+            token,
+            faceValue,
+            discountAmount,
+            maturity,
+            State.Pending
+        );
     }
 
     /// @notice Buyer approves invoice — financier can fund.

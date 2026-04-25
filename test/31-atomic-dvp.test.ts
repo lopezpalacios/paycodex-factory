@@ -18,9 +18,12 @@ describe("AtomicDvP (31)", () => {
     await sec.connect(seller).approve(await dvp.getAddress(), ethers.MaxUint256);
 
     await dvp.settle(
-      await cash.getAddress(), ethers.parseUnits("100000", 6),
-      await sec.getAddress(), ethers.parseUnits("100", 18),
-      buyer.address, seller.address,
+      await cash.getAddress(),
+      ethers.parseUnits("100000", 6),
+      await sec.getAddress(),
+      ethers.parseUnits("100", 18),
+      buyer.address,
+      seller.address,
     );
     expect(await cash.balanceOf(seller.address)).to.equal(ethers.parseUnits("100000", 6));
     expect(await sec.balanceOf(buyer.address)).to.equal(ethers.parseUnits("100", 18));

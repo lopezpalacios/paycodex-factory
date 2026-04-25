@@ -13,27 +13,31 @@ describe("DirectDebitMandate (14)", () => {
     const dd = await DD.deploy();
 
     const umr = ethers.keccak256(ethers.toUtf8Bytes("UMR-001"));
-    await dd.connect(debtor).createMandate(
-      umr, creditor.address, await t.getAddress(),
-      ethers.parseUnits("100", 18),
-      30 * 24 * 60 * 60
-    );
+    await dd
+      .connect(debtor)
+      .createMandate(
+        umr,
+        creditor.address,
+        await t.getAddress(),
+        ethers.parseUnits("100", 18),
+        30 * 24 * 60 * 60,
+      );
     await t.connect(debtor).approve(await dd.getAddress(), ethers.MaxUint256);
 
     await dd.connect(creditor).collect(umr, ethers.parseUnits("50", 18));
     expect(await t.balanceOf(creditor.address)).to.equal(ethers.parseUnits("50", 18));
 
-    await expect(
-      dd.connect(creditor).collect(umr, ethers.parseUnits("10", 18))
-    ).to.be.revertedWith("interval not elapsed");
+    await expect(dd.connect(creditor).collect(umr, ethers.parseUnits("10", 18))).to.be.revertedWith(
+      "interval not elapsed",
+    );
 
     await time.increase(31 * 24 * 60 * 60);
     await dd.connect(creditor).collect(umr, ethers.parseUnits("100", 18));
     expect(await t.balanceOf(creditor.address)).to.equal(ethers.parseUnits("150", 18));
 
     await dd.connect(debtor).cancel(umr);
-    await expect(
-      dd.connect(creditor).collect(umr, ethers.parseUnits("10", 18))
-    ).to.be.revertedWith("inactive");
+    await expect(dd.connect(creditor).collect(umr, ethers.parseUnits("10", 18))).to.be.revertedWith(
+      "inactive",
+    );
   });
 });

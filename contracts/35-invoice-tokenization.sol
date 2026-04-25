@@ -11,7 +11,7 @@ contract InvoiceNFT is ERC721, Ownable {
         address debtor;
         uint256 faceValue;
         uint256 dueDate;
-        bytes32 metadataHash;  // IPFS / Arweave hash of full invoice doc
+        bytes32 metadataHash; // IPFS / Arweave hash of full invoice doc
         bool paid;
     }
 
@@ -21,7 +21,12 @@ contract InvoiceNFT is ERC721, Ownable {
     constructor() ERC721("Invoice NFT", "INV") Ownable(msg.sender) {}
 
     /// @notice Issuer (creditor) mints invoice NFT to themselves.
-    function issue(address debtor, uint256 faceValue, uint256 dueDate, bytes32 metadataHash) external returns (uint256 id) {
+    function issue(
+        address debtor,
+        uint256 faceValue,
+        uint256 dueDate,
+        bytes32 metadataHash
+    ) external returns (uint256 id) {
         id = ++nextId;
         invoices[id] = Invoice(debtor, faceValue, dueDate, metadataHash, false);
         _safeMint(msg.sender, id);

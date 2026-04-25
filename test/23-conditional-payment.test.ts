@@ -19,11 +19,17 @@ describe("ConditionalPayment (23)", () => {
     const condId = ethers.keccak256(ethers.toUtf8Bytes("SHIPMENT-CONFIRMED"));
     const expiry = Math.floor(Date.now() / 1000) + 86400 * 30;
 
-    await cp.connect(payer).lock(
-      id, payee.address, await t.getAddress(),
-      ethers.parseUnits("500", 6),
-      condId, await oracle.getAddress(), expiry
-    );
+    await cp
+      .connect(payer)
+      .lock(
+        id,
+        payee.address,
+        await t.getAddress(),
+        ethers.parseUnits("500", 6),
+        condId,
+        await oracle.getAddress(),
+        expiry,
+      );
 
     await expect(cp.release(id)).to.be.revertedWith("condition not met");
 

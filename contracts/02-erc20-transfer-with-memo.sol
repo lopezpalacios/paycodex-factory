@@ -15,12 +15,7 @@ contract MemoPay {
     /// @param to     Beneficiary.
     /// @param amount Amount in token's smallest unit.
     /// @param memo   Reference (32 bytes — fits 27-digit QRR after hash, or full ISO 11649 RF).
-    function transferWithMemo(
-        IERC20 token,
-        address to,
-        uint256 amount,
-        bytes32 memo
-    ) external {
+    function transferWithMemo(IERC20 token, address to, uint256 amount, bytes32 memo) external {
         // Caller must have approved this contract for `amount` tokens.
         require(token.transferFrom(msg.sender, to, amount), "transfer failed");
         emit TransferWithMemo(msg.sender, to, amount, memo, block.timestamp);

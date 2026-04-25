@@ -47,6 +47,52 @@ paycodex-factory/
 
 See [RESULTS.md](RESULTS.md) - populated by CI.
 
+## Development
+
+### Quick start
+
+```bash
+npm install
+npm run compile
+npm test
+npm run test:gas
+npm run coverage
+```
+
+### Quality gates (run locally before PR)
+
+```bash
+npm run lint           # solhint + prettier check
+npm run format         # prettier write
+npm run lint:fix       # solhint --fix
+npm run analyze        # slither (requires Python + slither-analyzer)
+```
+
+### Pipeline overview
+
+```mermaid
+flowchart LR
+    PR[Pull Request] --> Lint[CI: Lint<br/>solhint + prettier]
+    Lint --> Test[CI: Test<br/>compile + 26 unit tests + coverage]
+    Test --> Gas[CI: Gas report<br/>diff vs main]
+    Test --> Slither[CI: Slither<br/>static analysis]
+    Slither --> Merge{Approve}
+    Gas --> Merge
+    Merge -->|merged to main| Tag[Manual: tag release]
+    Tag -->|workflow_dispatch| Deploy[Deploy: Sepolia/Base/Hardhat]
+```
+
+### Pre-commit hook
+
+`husky` + `lint-staged` run solhint + prettier on staged files. Bypass with `--no-verify` for emergency only.
+
+### Branch protection (configure on GitHub)
+
+- Require PR + 1 approval before merge to `main`
+- Require status checks: lint, test, slither
+- Dismiss stale reviews on push
+- Require linear history (no merge commits)
+
 ## License
 
 MIT - see [LICENSE](LICENSE).

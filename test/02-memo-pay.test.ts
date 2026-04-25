@@ -14,9 +14,9 @@ describe("MemoPay (02)", () => {
     await usdc.connect(alice).approve(await memo.getAddress(), ethers.MaxUint256);
     const ref = ethers.keccak256(ethers.toUtf8Bytes("INVOICE-2026-001"));
     await expect(
-      memo.connect(alice).transferWithMemo(
-        await usdc.getAddress(), bob.address, ethers.parseUnits("100", 6), ref
-      )
+      memo
+        .connect(alice)
+        .transferWithMemo(await usdc.getAddress(), bob.address, ethers.parseUnits("100", 6), ref),
     ).to.emit(memo, "TransferWithMemo");
     expect(await usdc.balanceOf(bob.address)).to.equal(ethers.parseUnits("100", 6));
   });

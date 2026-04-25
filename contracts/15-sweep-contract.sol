@@ -8,8 +8,8 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 contract SweepKeeper {
-    IERC20 public immutable cash;       // working capital token (USDC)
-    IERC4626 public immutable vault;    // yield vault (BUIDL-like)
+    IERC20 public immutable cash; // working capital token (USDC)
+    IERC4626 public immutable vault; // yield vault (BUIDL-like)
     address public immutable treasury;
     uint256 public immutable target;
     uint256 public immutable buffer;
@@ -43,5 +43,5 @@ contract SweepKeeper {
         }
     }
 
-    event Swept(int256 net);  // positive = into vault, negative = out of vault
+    event Swept(int256 net); // positive = into vault, negative = out of vault
 }

@@ -20,7 +20,9 @@ interface IDexRouter {
 contract CrossBorderPayment {
     IDexRouter public immutable dex;
 
-    constructor(IDexRouter dex_) { dex = dex_; }
+    constructor(IDexRouter dex_) {
+        dex = dex_;
+    }
 
     /// @notice Pay supplier in their preferred currency (single-tx FX).
     function payAcrossCurrencies(
@@ -33,10 +35,16 @@ contract CrossBorderPayment {
     ) external {
         require(tokenIn.transferFrom(msg.sender, address(this), amountIn), "pull failed");
         tokenIn.approve(address(dex), amountIn);
-        uint256 amountOut = dex.exactInputSingle(
-            address(tokenIn), address(tokenOut), amountIn, minAmountOut, supplier
+        uint256 amountOut = dex.exactInputSingle(address(tokenIn), address(tokenOut), amountIn, minAmountOut, supplier);
+        emit CrossBorderPaid(
+            msg.sender,
+            supplier,
+            address(tokenIn),
+            amountIn,
+            address(tokenOut),
+            amountOut,
+            invoiceRef
         );
-        emit CrossBorderPaid(msg.sender, supplier, address(tokenIn), amountIn, address(tokenOut), amountOut, invoiceRef);
     }
 
     event CrossBorderPaid(

@@ -15,9 +15,12 @@ contract AtomicDvP {
     /// @param buyer     Receives security.
     /// @param seller    Receives cash.
     function settle(
-        IERC20 cash, uint256 cashAmt,
-        IERC20 security, uint256 secAmt,
-        address buyer, address seller
+        IERC20 cash,
+        uint256 cashAmt,
+        IERC20 security,
+        uint256 secAmt,
+        address buyer,
+        address seller
     ) external {
         // Atomic — both legs in single tx.
         require(cash.transferFrom(buyer, seller, cashAmt), "cash leg failed");

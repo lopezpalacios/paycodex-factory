@@ -14,11 +14,7 @@ contract FxSwap {
     /// @param amountB How much Bob gives.
     /// @param alice  Counterparty A address.
     /// @param bob    Counterparty B address.
-    function swap(
-        IERC20 tokenA, uint256 amountA,
-        IERC20 tokenB, uint256 amountB,
-        address alice, address bob
-    ) external {
+    function swap(IERC20 tokenA, uint256 amountA, IERC20 tokenB, uint256 amountB, address alice, address bob) external {
         // Pull both legs. If either fails, whole tx reverts — atomic.
         require(tokenA.transferFrom(alice, bob, amountA), "leg A failed");
         require(tokenB.transferFrom(bob, alice, amountB), "leg B failed");

@@ -18,9 +18,12 @@ describe("FxSwap (11)", () => {
     await eurc.connect(bob).approve(await swap.getAddress(), ethers.MaxUint256);
 
     await swap.swap(
-      await usdc.getAddress(), ethers.parseUnits("1100", 6),
-      await eurc.getAddress(), ethers.parseUnits("1000", 6),
-      alice.address, bob.address,
+      await usdc.getAddress(),
+      ethers.parseUnits("1100", 6),
+      await eurc.getAddress(),
+      ethers.parseUnits("1000", 6),
+      alice.address,
+      bob.address,
     );
     expect(await eurc.balanceOf(alice.address)).to.equal(ethers.parseUnits("1000", 6));
     expect(await usdc.balanceOf(bob.address)).to.equal(ethers.parseUnits("1100", 6));

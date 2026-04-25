@@ -11,11 +11,7 @@ contract BatchPayout {
     /// @param token ERC-20 to send.
     /// @param recipients Array of beneficiary addresses.
     /// @param amounts Parallel array of amounts (must match recipients.length).
-    function batchTransfer(
-        IERC20 token,
-        address[] calldata recipients,
-        uint256[] calldata amounts
-    ) external {
+    function batchTransfer(IERC20 token, address[] calldata recipients, uint256[] calldata amounts) external {
         require(recipients.length == amounts.length, "length mismatch");
         uint256 total;
         unchecked {

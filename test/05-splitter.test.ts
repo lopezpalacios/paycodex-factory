@@ -9,9 +9,7 @@ describe("Splitter (05)", () => {
     await token.mint(funder.address, ethers.parseUnits("1000", 18));
 
     const Splitter = await ethers.getContractFactory("Splitter");
-    const splitter = await Splitter.deploy(
-      [a.address, b.address, c.address], [5000, 3000, 2000]
-    );
+    const splitter = await Splitter.deploy([a.address, b.address, c.address], [5000, 3000, 2000]);
     await token.connect(funder).approve(await splitter.getAddress(), ethers.parseUnits("1000", 18));
     await splitter.connect(funder).split(await token.getAddress(), ethers.parseUnits("1000", 18));
 
@@ -23,8 +21,8 @@ describe("Splitter (05)", () => {
   it("rejects shares not summing to 10000", async () => {
     const [, a, b] = await ethers.getSigners();
     const Splitter = await ethers.getContractFactory("Splitter");
-    await expect(
-      Splitter.deploy([a.address, b.address], [4000, 4000])
-    ).to.be.revertedWith("shares must sum to 10000");
+    await expect(Splitter.deploy([a.address, b.address], [4000, 4000])).to.be.revertedWith(
+      "shares must sum to 10000",
+    );
   });
 });

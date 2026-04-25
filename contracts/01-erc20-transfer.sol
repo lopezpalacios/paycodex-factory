@@ -45,10 +45,7 @@ contract BankIssuedToken is ERC20, ERC20Pausable, AccessControl {
     }
 
     /// @dev OZ v5 multiple-inheritance plumbing: route _update through both parents.
-    function _update(address from, address to, uint256 value)
-        internal
-        override(ERC20, ERC20Pausable)
-    {
+    function _update(address from, address to, uint256 value) internal override(ERC20, ERC20Pausable) {
         super._update(from, to, value);
     }
 }

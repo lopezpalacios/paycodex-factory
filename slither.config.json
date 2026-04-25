@@ -1,0 +1,8 @@
+{
+  "filter_paths": "contracts/mocks/|node_modules/",
+  "exclude_informational": true,
+  "exclude_low": true,
+  "exclude_optimization": false,
+  "disable_color": true,
+  "json": "slither-report.json"
+}

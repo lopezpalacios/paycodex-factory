@@ -23,7 +23,9 @@ contract RecurringPayer {
     error NotAuthorized();
     error TooEarly();
 
-    constructor() { owner = msg.sender; }
+    constructor() {
+        owner = msg.sender;
+    }
 
     function setSessionKey(address key, bool allowed) external {
         if (msg.sender != owner) revert NotAuthorized();

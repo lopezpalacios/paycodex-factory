@@ -14,8 +14,8 @@ contract Repo {
         IERC20 cash;
         uint256 securityAmount;
         uint256 cashAmount;
-        uint256 fee;             // cash to repay above cashAmount
-        uint256 maturity;        // block.timestamp >= maturity to settle
+        uint256 fee; // cash to repay above cashAmount
+        uint256 maturity; // block.timestamp >= maturity to settle
         bool open;
     }
 

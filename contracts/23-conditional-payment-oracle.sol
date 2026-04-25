@@ -24,7 +24,15 @@ contract ConditionalPayment {
 
     mapping(bytes32 => Escrow) public escrows;
 
-    function lock(bytes32 id, address payee, IERC20 token, uint256 amount, bytes32 conditionId, ITriggerOracle oracle, uint256 expiry) external {
+    function lock(
+        bytes32 id,
+        address payee,
+        IERC20 token,
+        uint256 amount,
+        bytes32 conditionId,
+        ITriggerOracle oracle,
+        uint256 expiry
+    ) external {
         require(escrows[id].payer == address(0), "exists");
         escrows[id] = Escrow(msg.sender, payee, token, amount, conditionId, oracle, expiry, false);
         require(token.transferFrom(msg.sender, address(this), amount), "lock failed");
@@ -44,7 +52,7 @@ contract ConditionalPayment {
         Escrow storage e = escrows[id];
         require(!e.released, "already released");
         require(block.timestamp >= e.expiry, "not expired");
-        e.released = true;  // mark settled (reuse field)
+        e.released = true; // mark settled (reuse field)
         require(e.token.transfer(e.payer, e.amount), "refund failed");
     }
 }

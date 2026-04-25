@@ -16,7 +16,9 @@ contract PermitDemo {
         address to,
         uint256 amount,
         uint256 deadline,
-        uint8 v, bytes32 r, bytes32 s
+        uint8 v,
+        bytes32 r,
+        bytes32 s
     ) external {
         // Apply the off-chain signed approval. Reverts if nonce stale or expired.
         permitToken.permit(owner, address(this), amount, deadline, v, r, s);

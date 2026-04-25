@@ -11,7 +11,7 @@ describe("InvoiceNFT (35)", () => {
       debtor.address,
       ethers.parseUnits("10000", 6),
       Math.floor(Date.now() / 1000) + 86400 * 30,
-      ethers.keccak256(ethers.toUtf8Bytes("ipfs://Qm..."))
+      ethers.keccak256(ethers.toUtf8Bytes("ipfs://Qm...")),
     );
 
     expect(await inv.ownerOf(1)).to.equal(creditor.address);

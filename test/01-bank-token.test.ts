@@ -30,8 +30,9 @@ describe("BankIssuedToken (01)", () => {
     const token = await Token.deploy("Bank USD", "BUSD");
     await token.mint(alice.address, ethers.parseUnits("100", 18));
     await token.pause();
-    await expect(
-      token.connect(alice).transfer(bob.address, 1n)
-    ).to.be.revertedWithCustomError(token, "EnforcedPause");
+    await expect(token.connect(alice).transfer(bob.address, 1n)).to.be.revertedWithCustomError(
+      token,
+      "EnforcedPause",
+    );
   });
 });

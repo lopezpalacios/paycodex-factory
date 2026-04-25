@@ -11,13 +11,17 @@ describe("WhitelistedToken (06)", () => {
 
     await reg.setVerified(alice.address, true);
 
-    await expect(tok.connect(issuer).issue(bob.address, 1n))
-      .to.be.revertedWithCustomError(tok, "NotVerified");
+    await expect(tok.connect(issuer).issue(bob.address, 1n)).to.be.revertedWithCustomError(
+      tok,
+      "NotVerified",
+    );
 
     await tok.connect(issuer).issue(alice.address, ethers.parseUnits("10", 18));
 
-    await expect(tok.connect(alice).transfer(bob.address, 1n))
-      .to.be.revertedWithCustomError(tok, "NotVerified");
+    await expect(tok.connect(alice).transfer(bob.address, 1n)).to.be.revertedWithCustomError(
+      tok,
+      "NotVerified",
+    );
 
     await reg.setVerified(bob.address, true);
     await tok.connect(alice).transfer(bob.address, ethers.parseUnits("3", 18));

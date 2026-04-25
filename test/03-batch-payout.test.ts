@@ -4,7 +4,7 @@ import { ethers } from "hardhat";
 describe("BatchPayout (03)", () => {
   it("disburses to many recipients in one tx", async () => {
     const [employer, ...workers] = await ethers.getSigners();
-    const recipients = workers.slice(0, 5).map(w => w.address);
+    const recipients = workers.slice(0, 5).map((w) => w.address);
     const amounts = recipients.map((_, i) => ethers.parseUnits(String(100 + i * 10), 18));
     const total = amounts.reduce((a, b) => a + b, 0n);
 

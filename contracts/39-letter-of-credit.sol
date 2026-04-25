@@ -12,8 +12,8 @@ interface IDocsOracle {
 
 contract LetterOfCredit {
     struct LC {
-        address applicant;       // buyer
-        address beneficiary;     // seller
+        address applicant; // buyer
+        address beneficiary; // seller
         IERC20 token;
         uint256 amount;
         IDocsOracle docsOracle;
@@ -23,7 +23,14 @@ contract LetterOfCredit {
 
     mapping(bytes32 => LC) public lcs;
 
-    function issue(bytes32 lcId, address beneficiary, IERC20 token, uint256 amount, IDocsOracle docsOracle, uint256 expiry) external {
+    function issue(
+        bytes32 lcId,
+        address beneficiary,
+        IERC20 token,
+        uint256 amount,
+        IDocsOracle docsOracle,
+        uint256 expiry
+    ) external {
         require(lcs[lcId].applicant == address(0), "exists");
         lcs[lcId] = LC(msg.sender, beneficiary, token, amount, docsOracle, expiry, false);
         require(token.transferFrom(msg.sender, address(this), amount), "fund LC failed");
